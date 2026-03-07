@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Badimaa's Kitchen — traditional homemade Indian recipes with AI chat, voice narration and Hindi support.">
+  <title>Badimaa's Kitchen 👵 — Home</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    /* ── Scroll behaviour ── */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ── Hero override — reduced height so sections below show ── */
+    .hero {
+      height: auto;
+      padding: 60px 20px 70px;
+    }
+
+    /* ── Section shared styles ── */
+    .section-title {
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 34px;
+      color: #7b4f2c;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #888;
+      font-size: 15px;
+      margin-bottom: 48px;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* ─────────────────────────────────────────────
+       FEATURES SECTION
+    ───────────────────────────────────────────── */
+    .features-section {
+      padding: 80px 60px;
+      background: #fff;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: linear-gradient(145deg, #fffaf4, #fff6ec);
+      border: 1.5px solid #f0dfc8;
+      border-radius: 24px;
+      padding: 32px 26px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: block;
+      animation: bounce-icon 3s ease infinite;
+    }
+
+    @keyframes bounce-icon {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .feature-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: #7b4f2c;
+      margin: 0 0 10px;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: #666;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .feature-badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-new {
+      background: #fff0e0;
+      color: #d68c45;
+    }
+
+    .badge-ai {
+      background: #e8f4ff;
+      color: #3b82f6;
+    }
+
+    .badge-voice {
+      background: #f0fdf4;
+      color: #22c55e;
+    }
+
+    .badge-bi {
+      background: #fdf4ff;
+      color: #a855f7;
+    }
+
+    /* ─────────────────────────────────────────────
+       POPULAR RECIPES STRIP
+    ───────────────────────────────────────────── */
+    .popular-section {
+      padding: 80px 60px;
+      background: linear-gradient(135deg, #fff8f0, #fdf0e4);
+    }
+
+    .popular-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 26px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .popular-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+      transition: 0.3s ease;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .popular-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .popular-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .popular-card-body {
+      padding: 18px 20px 22px;
+    }
+
+    .popular-card-body h3 {
+      font-size: 17px;
+      color: #7b4f2c;
+      margin: 0 0 6px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+    }
+
+    .popular-card-body p {
+      font-size: 13px;
+      color: #888;
+      margin: 0 0 14px;
+      line-height: 1.6;
+    }
+
+    .popular-card-body a {
+      text-decoration: none;
+      display: inline-block;
+      padding: 7px 20px;
+      background: linear-gradient(135deg, #d68c45, #b8642a);
+      color: #fff;
+      border-radius: 20px;
+      font-size: 13px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .popular-card-body a:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* ─────────────────────────────────────────────
+       AI SPOTLIGHT SECTION
+    ───────────────────────────────────────────── */
+    .ai-section {
+      padding: 80px 60px;
+      background: #fff;
+    }
+
+    .ai-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .ai-text {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .ai-text h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 30px;
+      color: #7b4f2c;
+      margin: 0 0 14px;
+    }
+
+    .ai-text p {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.8;
+      margin: 0 0 22px;
+    }
+
+    .ai-text ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+    }
+
+    .ai-text ul li {
+      font-size: 14px;
+      color: #555;
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-text ul li::before {
+      content: '✓';
+      color: #d68c45;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .ai-cta {
+      display: inline-block;
+      padding: 13px 32px;
+      background: linear-gradient(135deg, #d68c45, #7b4f2c);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 15px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: 0.25s;
+    }
+
+    .ai-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .ai-mockup {
+      flex: 1;
+      min-width: 260px;
+      background: linear-gradient(145deg, #fff8f0, #ffecd8);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .ai-bubble {
+      padding: 10px 16px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      max-width: 85%;
+    }
+
+    .ai-bubble.user {
+      background: linear-gradient(135deg, #d68c45, #b8642a);
+      color: #fff;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-bubble.bot {
+      background: #fff;
+      color: #4a3f35;
+      border: 1.5px solid #e7c8a0;
+      border-bottom-left-radius: 4px;
+    }
+
+    /* ─────────────────────────────────────────────
+       REVIEWS SECTION
+    ───────────────────────────────────────────── */
+    .reviews-section {
+      padding: 80px 60px;
+      background: linear-gradient(135deg, #fff8f0, #fdf4eb);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 26px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+      animation: fadeUp 0.8s ease forwards;
+      position: relative;
+    }
+
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.13);
+    }
+
+    .review-quote {
+      font-size: 48px;
+      color: #e7c8a0;
+      font-family: Georgia, serif;
+      line-height: 1;
+      margin: 0 0 -10px;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.75;
+      margin: 0 0 18px;
+      font-style: italic;
+    }
+
+    .review-stars {
+      color: #f0b429;
+      font-size: 18px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reviewer-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: linear-gradient(135deg, #fde8c0, #f0dfc8);
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #7b4f2c;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .reviewer-location {
+      font-size: 12px;
+      color: #aaa;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* ─────────────────────────────────────────────
+       CTA BANNER
+    ───────────────────────────────────────────── */
+    .cta-section {
+      padding: 80px 40px;
+      background: linear-gradient(135deg, #f7dbc5, #df8d41);
+      text-align: center;
+      color: #fff;
+    }
+
+    .cta-section h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 36px;
+      margin: 0 0 14px;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin: 0 0 32px;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      text-decoration: none;
+      padding: 13px 32px;
+      border-radius: 28px;
+      font-size: 15px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    .cta-btn.primary {
+      background: #fff;
+      color: #7b4f2c;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-btn.secondary {
+      background: #fff;
+      color: #7b4f2c;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      opacity: 0.92;
+    }
+
+    /* ─────────────────────────────────────────────
+       STATS STRIP
+    ───────────────────────────────────────────── */
+    .stats-strip {
+      background: #fff;
+      padding: 40px 60px;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      border-top: 1.5px dashed #e7c8a0;
+      border-bottom: 1.5px dashed #e7c8a0;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Dancing Script', cursive;
+      font-size: 38px;
+      color: #d68c45;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #888;
+      font-family: 'Nunito', sans-serif;
+      margin-top: 4px;
+    }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────── */
+    @media (max-width: 768px) {
+
+      .features-section,
+      .popular-section,
+      .reviews-section,
+      .ai-section {
+        padding: 60px 20px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .ai-inner {
+        flex-direction: column;
+      }
+
+      .stats-strip {
+        gap: 30px;
+        padding: 30px 20px;
+      }
+
+      .cta-section h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="logo" data-i18n="logo">👵 Badimaa's Kitchen</div>
+    <ul class="menu">
+      <li class="dropdown">
+        <a href="recipes.html" data-i18n="nav_recipes">Recipes ▾</a>
+        <div class="dropdown-content">
+          <a href="paratha.html" data-i18n="nav_paratha">Paratha</a>
+          <a href="curry.html" data-i18n="nav_curry">Curry</a>
+          <a href="sweet.html" data-i18n="nav_sweet">Sweet</a>
+          <a href="aachar.html" data-i18n="nav_achaar">Achaar</a>
+        </div>
+      </li>
+      <li><a href="feedback.html" data-i18n="nav_feedback">Feedback</a></li>
+      <li><a href="contactus.html" data-i18n="nav_contact_full">Contact Us</a></li>
+      <li><a href="chatbot.html" data-i18n="nav_chatbot">🤖 AI Chat</a></li>
+      <li><button id="lang-toggle-btn">हिंदी</button></li>
+    </ul>
+  </nav>
+
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-card">
+      <img src="../images/grandmaimage.jpg.jpeg" alt="Happy Grandma Badimaa">
+      <h1 data-i18n="hero_title">Welcome to Badimaa's Kitchen 🌼</h1>
+      <p data-i18n-html="hero_intro">
+        A place full of love, memories,<br>
+        and delicious homemade recipes prepared by my Grandma<br>
+        Veena Vinod Kumar Tyagi.
+      </p>
+      <div style="margin-top:24px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="recipes.html"
+          style="text-decoration:none;padding:12px 28px;background:linear-gradient(135deg,#d68c45,#b8642a);color:#fff;border-radius:28px;font-family:'Nunito',sans-serif;font-weight:600;font-size:14px;box-shadow:0 5px 18px rgba(0,0,0,.2);transition:.25s;"
+          data-i18n="hero_cta_recipes">🍲 Explore Recipes</a>
+        <a href="chatbot.html"
+          style="text-decoration:none;padding:12px 28px;background:rgba(123,79,44,.12);color:#7b4f2c;border-radius:28px;font-family:'Nunito',sans-serif;font-weight:600;font-size:14px;border:2px solid #e7c8a0;transition:.25s;"
+          data-i18n="hero_cta_chat">🤖 Ask AI Chef</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="features-section">
+    <h2 class="section-title" data-i18n="feat_title">What Makes Us Special ✨</h2>
+    <p class="section-sub" data-i18n="feat_sub">Modern technology meets Badimaa's timeless recipes</p>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <span class="feature-icon">🤖</span>
+        <h3 data-i18n="feat_ai_title">AI Recipe Chatbot</h3>
+        <p data-i18n="feat_ai_desc">Ask any cooking question and get instant answers powered by smart AI. Available in
+          English and Hindi.</p>
+        <span class="feature-badge badge-ai" data-i18n="feat_badge_new">✦ AI Powered</span>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🎙️</span>
+        <h3 data-i18n="feat_voice_title">Voice Input</h3>
+        <p data-i18n="feat_voice_desc">Speak your question out loud! Our chatbot converts your voice to text
+          automatically using Web Speech API.</p>
+        <span class="feature-badge badge-voice" data-i18n="feat_badge_voice">✦ Hands-free</span>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🔊</span>
+        <h3 data-i18n="feat_tts_title">Recipe Audio Narration</h3>
+        <p data-i18n="feat_tts_desc">Hit the 🔊 Listen button on any recipe page and Badimaa's voice will read the
+          entire recipe aloud for you.</p>
+        <span class="feature-badge badge-voice" data-i18n="feat_badge_tts">✦ Text-to-Speech</span>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🌐</span>
+        <h3 data-i18n="feat_lang_title">Hindi &amp; English</h3>
+        <p data-i18n="feat_lang_desc">Switch the entire website — including the AI chatbot responses — between English
+          and Hindi with one click.</p>
+        <span class="feature-badge badge-bi" data-i18n="feat_badge_bi">✦ Bilingual</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== POPULAR RECIPES ===== -->
+  <section class="popular-section">
+    <h2 class="section-title" data-i18n="pop_title">Badimaa's Favourite Recipes 🍲</h2>
+    <p class="section-sub" data-i18n="pop_sub">Taste the love in every bite</p>
+
+    <div class="popular-grid">
+
+      <div class="popular-card">
+        <img src="../images/paratharecipepage.jpeg" alt="Methi Paratha">
+        <div class="popular-card-body">
+          <h3 data-i18n="pop_methi_title">Methi Paratha</h3>
+          <p data-i18n="pop_methi_desc">Golden, crispy fenugreek flatbreads kneaded with love every morning.</p>
+          <a href="methiparatha.html" data-i18n="view_recipe">View Recipe</a>
+        </div>
+      </div>
+
+      <div class="popular-card">
+        <img src="../images/bharwabhindi.jpeg" alt="Bharwa Bhindi">
+        <div class="popular-card-body">
+          <h3 data-i18n="pop_bhindi_title">Bharwa Bhindi</h3>
+          <p data-i18n="pop_bhindi_desc">Stuffed okra with aromatic spices — a sabzi that fills the whole house with
+            aroma.</p>
+          <a href="bharwabhindi.html" data-i18n="view_recipe">View Recipe</a>
+        </div>
+      </div>
+
+      <div class="popular-card">
+        <img src="../images/aacharrecipepage.jpeg" alt="Mix Veggie Aachar">
+        <div class="popular-card-body">
+          <h3 data-i18n="pop_aachar_title">Mix Veggie Aachar</h3>
+          <p data-i18n="pop_aachar_desc">Badimaa's secret tangy pickle recipe passed down through generations.</p>
+          <a href="aachar.html" data-i18n="view_recipe">View Recipe</a>
+        </div>
+      </div>
+
+      <div class="popular-card">
+        <img src="../images/barfirecipepage.jpeg" alt="Gulab Jamun">
+        <div class="popular-card-body">
+          <h3 data-i18n="pop_sweet_title">Gulab Jamun</h3>
+          <p data-i18n="pop_sweet_desc">Soft, syrup-soaked golden balls that melt in your mouth — pure festival magic.
+          </p>
+          <a href="sweet.html" data-i18n="view_recipe">View Recipe</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== AI CHATBOT SPOTLIGHT ===== -->
+  <section class="ai-section">
+    <div class="ai-inner">
+
+      <div class="ai-text">
+        <h2 data-i18n="ai_spot_title">Meet Your AI Kitchen Assistant 🤖</h2>
+        <p data-i18n="ai_spot_desc">Introducing Badimaa's AI — a smart recipe chatbot that knows every dish in the
+          kitchen. Ask it anything, anytime!</p>
+        <ul>
+          <li data-i18n="ai_feat1">Ask "How to make Methi Paratha?" in Hindi or English</li>
+          <li data-i18n="ai_feat2">Voice input — just speak your question</li>
+          <li data-i18n="ai_feat3">Replies are spoken aloud using Text-to-Speech</li>
+          <li data-i18n="ai_feat4">Ingredients, method, tips and serving suggestions</li>
+          <li data-i18n="ai_feat5">Stop speech anytime with the stop button</li>
+        </ul>
+        <a href="chatbot.html" class="ai-cta" data-i18n="ai_spot_cta">💬 Try AI Chat Now</a>
+      </div>
+
+      <div class="ai-mockup">
+        <div class="ai-bubble user">How do I make Dahi Vada? 🙏</div>
+        <div class="ai-bubble bot">**Dahi Vada** — Here's how:<br><br>Soak moong + urad dal for 8 hrs, grind to paste,
+          fry golden, soak in water, then top with thick yogurt, tamarind chutney and spices! 😊</div>
+        <div class="ai-bubble user">How long does it take?</div>
+        <div class="ai-bubble bot">⏱️ About <strong>45 minutes</strong> cooking + 8 hours soaking. Plan ahead! 🧡</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="reviews-section">
+    <h2 class="section-title" data-i18n="rev_title">What Our Visitors Say 💛</h2>
+    <p class="section-sub" data-i18n="rev_sub">Real love from real food lovers</p>
+
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text" data-i18n="rev1_text">The Methi Paratha recipe is exactly like my nani used to make. I
+          cried happy tears! The step-by-step AI explanation made it so easy to follow.</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩</div>
+          <div>
+            <div class="reviewer-name" data-i18n="rev1_name">Priya Sharma</div>
+            <div class="reviewer-location" data-i18n="rev1_loc">Delhi, India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text" data-i18n="rev2_text">The Hindi mode is a game changer! My mother could finally enjoy the
+          recipes in her own language. The voice narration feature is brilliant.</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👨</div>
+          <div>
+            <div class="reviewer-name" data-i18n="rev2_name">Arjun Verma</div>
+            <div class="reviewer-location" data-i18n="rev2_loc">Lucknow, India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text" data-i18n="rev3_text">I asked the AI chatbot about Gulab Jamun at midnight and got a
+          perfect recipe instantly. This website is a treasure for anyone who misses home-cooked food.</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩‍🍳</div>
+          <div>
+            <div class="reviewer-name" data-i18n="rev3_name">Sunita Agarwal</div>
+            <div class="reviewer-location" data-i18n="rev3_loc">Jaipur, India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text" data-i18n="rev4_text">The floating chatbot on every page is so convenient! I was reading
+          the Bharwa Bhindi recipe and asked a question without ever leaving the page. Loved it!</p>
+        <div class="review-stars">★★★★☆</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar">🧑</div>
+          <div>
+            <div class="reviewer-name" data-i18n="rev4_name">Rohit Mishra</div>
+            <div class="reviewer-location" data-i18n="rev4_loc">Mumbai, India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text" data-i18n="rev5_text">Badimaa's Aachar recipe is the best I've ever tried. The mix of
+          spices is perfectly balanced. My family finished the whole jar in two days!</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👵</div>
+          <div>
+            <div class="reviewer-name" data-i18n="rev5_name">Meena Gupta</div>
+            <div class="reviewer-location" data-i18n="rev5_loc">Varanasi, India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text" data-i18n="rev6_text">I used the voice input in Hindi and the AI understood perfectly.
+          It's like having a knowledgeable cook always available at home. Absolutely wonderful!</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👲</div>
+          <div>
+            <div class="reviewer-name" data-i18n="rev6_name">Vikram Dubey</div>
+            <div class="reviewer-location" data-i18n="rev6_loc">Bhopal, India</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-section">
+    <h2 data-i18n="cta_title">Ready to Cook with Badimaa?</h2>
+    <p data-i18n="cta_desc">Explore recipes, chat with AI, and taste the magic of homemade love.</p>
+    <div class="cta-btns">
+      <a href="recipes.html" class="cta-btn primary" data-i18n="cta_btn_recipes">🍲 Browse Recipes</a>
+      <a href="chatbot.html" class="cta-btn secondary" data-i18n="cta_btn_chat">🤖 Chat with AI</a>
+      <a href="feedback.html" class="cta-btn secondary" data-i18n="cta_btn_feedback">💬 Share Feedback</a>
+    </div>
+  </section>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="
+    text-align: center;
+    padding: 22px 20px;
+    background: #ffffff;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.07);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    color: #c4a07a;
+    letter-spacing: 0.3px;
+  ">
+    <span data-i18n="footer_copy">© 2025 Badimaa's Kitchen • Made with ❤️ for family &amp; friends by anshi</span>
+  </footer>
+
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="../js/speech.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/chatbot-widget.js"></script>
+
+</body>
+
+</html>

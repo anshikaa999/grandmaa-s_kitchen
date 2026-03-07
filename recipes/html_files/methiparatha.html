@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Methi Paratha | Badimaa's Kitchen</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Nunito:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo" data-i18n="logo">👵 Badimaa's Kitchen</div>
+    <ul class="menu">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="recipes.html" data-i18n="nav_recipes">Recipes</a></li>
+      <li><a href="feedback.html" data-i18n="nav_feedback">Feedback</a></li>
+      <li><a href="chatbot.html" data-i18n="nav_chatbot">🤖 AI Chat</a></li>
+      <li><button id="lang-toggle-btn">हिंदी</button></li>
+    </ul>
+  </nav>
+
+  <!-- RECIPE DETAIL -->
+  <section class="recipe-detail">
+
+    <img src="../images/parathabadima.jpg.jpeg" alt="Paratha">
+
+    <div class="recipe-info">
+      <h1 data-i18n="methi_title">Methi Paratha 🫓</h1>
+      <button class="listen-btn" onclick="speakRecipe(document.querySelector('.recipe-info').innerText, window.currentLanguage)" title="Listen to Recipe">🔊 <span data-i18n="listen_recipe">Listen to Recipe</span></button>
+
+      <p class="intro" data-i18n="methi_intro">
+        Soft, golden parathas made every morning with warmth and love.
+      </p>
+
+      <h3 data-i18n="ingredients_h">🧺 Ingredients</h3>
+      <ul>
+        <li data-i18n="methi_i1">Methi (fenugreek leaves) – 1 bunch</li>
+        <li data-i18n="methi_i2">Garlic, ginger, green chillies – for paste</li>
+        <li data-i18n="methi_i3">Mustard oil – 2 big tbsp</li>
+        <li data-i18n="methi_i4">Jeera &amp; ajwain – ½ tsp each</li>
+        <li data-i18n="methi_i5">Hing – ¼ tsp</li>
+        <li data-i18n="methi_i6">Haldi powder – ½ tsp</li>
+        <li data-i18n="methi_i7">Red chilli powder – 2 tsp</li>
+        <li data-i18n="methi_i8">Coriander powder – 2 tsp</li>
+        <li data-i18n="methi_i9">Besan – 2 big tbsp</li>
+        <li data-i18n="methi_i10">Curd – 2 tbsp</li>
+        <li data-i18n="methi_i11">Wheat flour (atta) – as needed</li>
+        <li data-i18n="methi_i12">Salt – to taste</li>
+      </ul>
+
+      <h3 data-i18n="methi_method_h">🥘 Method</h3>
+      <ol>
+        <li data-i18n="methi_m1">Finely chop and wash methi; keep aside for 30 minutes.</li>
+        <li data-i18n="methi_m2">Make a fine paste of garlic, ginger, and green chillies.</li>
+        <li data-i18n="methi_m3">Heat oil, add jeera, ajwain, hing, and the paste. Sauté well.</li>
+        <li data-i18n="methi_m4">Add all spices, besan, and curd. Mix well.</li>
+        <li data-i18n="methi_m5">Add methi, cook for 1–2 minutes until thick.</li>
+        <li data-i18n="methi_m6">Mix into atta, add salt, and knead into a tight dough.</li>
+        <li data-i18n="methi_m7">now you're ready to make methi parathas!!</li>
+        <align><b><i data-i18n="methi_enjoy">ENJOY!</i></b></align>
+      </ol>
+
+      <div class="grandma-tip">
+        💡 <strong data-i18n="tip_label">badimaa's Tip:</strong>
+        <span data-i18n="methi_tip">make a tight dough like poori dough.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p data-i18n="footer_quote">"Food tastes better when shared with family."</p>
+
+    <div class="footer-links">
+      <a href="index.html" data-i18n="footer_home">Home</a>
+      <a href="recipes.html" data-i18n="footer_recipes">Recipes</a>
+      <a href="feedback.html" data-i18n="footer_feedback">Feedback</a>
+      <a href="contactus.html" data-i18n="footer_contact">Contact</a>
+    </div>
+
+    <span data-i18n="footer_copy">© 2025 Badimaa's Kitchen • Made with ❤️ for family & friends by anshi</span>
+  </footer>
+
+  <script src="../js/speech.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/chatbot-widget.js"></script>
+</body>
+
+</html>

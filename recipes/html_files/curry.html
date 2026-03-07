@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Curries | Badimaa's Kitchen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Nunito:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo" data-i18n="logo">👵 Badimaa's Kitchen</div>
+    <ul class="menu">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="recipes.html" data-i18n="nav_recipes">Recipes</a></li>
+      <li><a href="feedback.html" data-i18n="nav_feedback">Feedback</a></li>
+      <li><a href="chatbot.html" data-i18n="nav_chatbot">🤖 AI Chat</a></li>
+      <li><button id="lang-toggle-btn">हिंदी</button></li>
+    </ul>
+  </nav>
+
+  <h1 style="text-align:center;margin-top:40px;" data-i18n="curry_h1">🍛 Curry Recipes</h1>
+
+  <div class="recipe" style="max-width:600px;margin:30px auto;padding:0 20px;">
+    <h3 data-i18n="curry_dal_h">Dal Tadka</h3>
+    <p data-i18n-html="curry_dal_p">
+      Ingredients: Toor dal, onion, tomato, spices<br><br>
+      Method: Boil dal, prepare tadka, mix together.
+    </p>
+  </div>
+
+  <div class="recipe" style="max-width:600px;margin:30px auto;padding:0 20px;">
+    <h3 data-i18n="curry_paneer_h">Paneer Curry</h3>
+    <p data-i18n-html="curry_paneer_p">
+      Ingredients: Paneer, tomato gravy, spices<br><br>
+      Method: Cook gravy, add paneer, simmer.
+    </p>
+  </div>
+
+  <br>
+  <p style="text-align:center;"><a href="index.html" data-i18n="back_home">⬅ Back to Home</a></p>
+
+  <script src="../js/speech.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/chatbot-widget.js"></script>
+</body>
+
+</html>

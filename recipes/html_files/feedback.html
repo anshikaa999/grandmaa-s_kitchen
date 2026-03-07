@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share your feedback about Badimaa's Kitchen recipes.">
+  <title>Feedback | Badimaa's Kitchen</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Nunito:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    /* ── Feedback page overrides ── */
+    .feedback-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 20px 80px;
+    }
+
+    .feedback-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 44px 48px;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 28px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.13);
+      text-align: center;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .feedback-box h1 {
+      font-family: 'Dancing Script', cursive;
+      color: #7b4f2c;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-box .sub {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 30px;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* ── Form fields ── */
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7b4f2c;
+      margin-bottom: 5px;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e7c8a0;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: 'Nunito', sans-serif;
+      color: #4a3f35;
+      background: #fffaf4;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #d68c45;
+      box-shadow: 0 0 0 3px rgba(214, 140, 69, 0.15);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* ── Star rating ── */
+    .star-group {
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .star-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7b4f2c;
+      margin-bottom: 8px;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .stars {
+      display: flex;
+      gap: 8px;
+    }
+
+    .star-btn {
+      font-size: 32px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #ddd;
+      transition: color 0.15s, transform 0.15s;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .star-btn:hover,
+    .star-btn.hovered {
+      color: #f0b429;
+      transform: scale(1.2);
+    }
+
+    .star-btn.selected {
+      color: #f0b429;
+    }
+
+    /* ── Submit button ── */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #d68c45, #b8642a);
+      color: #fff;
+      border: none;
+      border-radius: 26px;
+      font-size: 15px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    }
+
+    .submit-btn:active { transform: translateY(0); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ── Success popup ── */
+    #feedback-success {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.45);
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .success-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px 48px;
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+      animation: popUp 0.4s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .success-card .tick {
+      font-size: 56px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .success-card h3 {
+      font-family: 'Dancing Script', cursive;
+      color: #7b4f2c;
+      font-size: 22px;
+      margin: 0 0 8px;
+    }
+
+    .success-card p {
+      color: #666;
+      font-size: 14px;
+      font-family: 'Nunito', sans-serif;
+      margin: 0 0 22px;
+    }
+
+    .success-close-btn {
+      padding: 10px 28px;
+      background: linear-gradient(135deg, #d68c45, #b8642a);
+      color: #fff;
+      border: none;
+      border-radius: 22px;
+      font-size: 14px;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .success-close-btn:hover { opacity: 0.88; }
+
+    /* ── Responsive ── */
+    @media (max-width: 540px) {
+      .feedback-box { padding: 30px 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="logo" data-i18n="logo">👵 Badimaa's Kitchen</div>
+    <ul class="menu">
+      <li><a href="index.html"    data-i18n="nav_home">Home</a></li>
+      <li><a href="recipes.html"  data-i18n="nav_recipes">Recipes</a></li>
+      <li><a href="feedback.html" data-i18n="nav_feedback">Feedback</a></li>
+      <li><a href="chatbot.html"  data-i18n="nav_chatbot">🤖 AI Chat</a></li>
+      <li><button id="lang-toggle-btn">हिंदी</button></li>
+    </ul>
+  </nav>
+
+
+  <!-- ===== FEEDBACK SECTION ===== -->
+  <section class="feedback-wrapper">
+    <div class="feedback-box">
+
+      <h1 data-i18n="feedback_title">Feedback 💬</h1>
+      <p class="sub" data-i18n="feedback_desc">Your feedback means a lot to us.&nbsp; Tell us which recipe you loved the most!</p>
+
+      <!-- ── FORM ── -->
+      <form id="feedbackForm" novalidate>
+
+        <!-- Name -->
+        <div class="form-group">
+          <label for="fb-name" data-i18n="fb_label_name">Your Name *</label>
+          <input id="fb-name"
+                 type="text"
+                 name="user_name"
+                 data-i18n-ph="feedback_name_ph"
+                 placeholder="Your Name"
+                 autocomplete="name"
+                 required>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="fb-email" data-i18n="fb_label_email">Your Email *</label>
+          <input id="fb-email"
+                 type="email"
+                 name="user_email"
+                 placeholder="you@example.com"
+                 data-i18n-ph="fb_email_ph"
+                 autocomplete="email"
+                 required>
+        </div>
+
+        <!-- Message -->
+        <div class="form-group">
+          <label for="fb-msg" data-i18n="fb_label_msg">Your Feedback *</label>
+          <textarea id="fb-msg"
+                    name="message"
+                    data-i18n-ph="feedback_msg_ph"
+                    placeholder="Your Feedback"
+                    required></textarea>
+        </div>
+
+        <!-- Star Rating -->
+        <div class="star-group">
+          <label data-i18n="fb_label_rating">Rate Us ⭐</label>
+          <div class="stars" role="group" aria-label="Star rating">
+            <button type="button" class="star-btn" data-value="1" title="1 star"  aria-label="1 star">★</button>
+            <button type="button" class="star-btn" data-value="2" title="2 stars" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn" data-value="3" title="3 stars" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn" data-value="4" title="4 stars" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn" data-value="5" title="5 stars" aria-label="5 stars">★</button>
+          </div>
+          <!-- Hidden input carries the numeric rating value -->
+          <input type="hidden" name="rating" id="rating-input" value="">
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+                id="feedback-submit-btn"
+                class="submit-btn"
+                data-i18n="feedback_btn">Submit</button>
+
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ===== SUCCESS POPUP ===== -->
+  <div id="feedback-success" role="dialog" aria-modal="true" aria-label="Feedback sent successfully">
+    <div class="success-card">
+      <span class="tick">🎉</span>
+      <h3 data-i18n="fb_success_title">Thank You!</h3>
+      <p  data-i18n="fb_success_msg">Your feedback has been sent successfully.<br>Badimaa appreciates your love! ❤️</p>
+      <button class="success-close-btn"
+              onclick="document.getElementById('feedback-success').style.display='none'"
+              data-i18n="fb_success_close">Close</button>
+    </div>
+  </div>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p data-i18n="feedback_quote">✨ "Food tastes better when shared with family."</p>
+    <div class="footer-links">
+      <a href="index.html"    data-i18n="footer_home">Home</a>
+      <a href="recipes.html"  data-i18n="footer_recipes">Recipes</a>
+      <a href="feedback.html" data-i18n="footer_feedback">Feedback</a>
+      <a href="contactus.html" data-i18n="footer_contact">Contact</a>
+    </div>
+    <span data-i18n="footer_copy">© 2025 Badimaa's Kitchen • Made with ❤️ for family &amp; friends by anshi</span>
+  </footer>
+
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- EmailJS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Site scripts -->
+  <script src="../js/speech.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/chatbot-widget.js"></script>
+
+  <!-- Feedback mailer (must come after EmailJS CDN) -->
+  <script src="../js/feedback-mail.js"></script>
+
+</body>
+</html>
